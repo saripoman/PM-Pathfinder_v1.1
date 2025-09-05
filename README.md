@@ -1,94 +1,186 @@
-# PM-Pathfinder_v1.1 - App Summary
+[![CodeGuide](/codeguide-backdrop.svg)](https://codeguide.dev)
 
-## Overview
-**PM Pathfinder** is an AI-powered, personalized learning companion designed to guide aspiring and current product managers through the diverse landscape of PM roles, with a specific focus on the tech industry and FAANG/MAANG standards. The app diagnoses a user's current knowledge, matches their interests and personality to a specialized PM career path, deeply assesses their skills for that path, and then generates a tailored, step-by-step learning plan to help them achieve their career goals.
+# CodeGuide Starter Kit
 
----
+A modern web application starter template built with Next.js 15, featuring authentication, database integration, AI capabilities, and dark mode support.
 
-## 1. Main Features
+## Tech Stack
 
-*   **AI-Powered Onboarding & Knowledge Assessment:** A conversational AI quiz that gauges the user's general PM knowledge and gives them an initial score (e.g., "Novice," "Competent," "Expert").
-*   **Career Path Discovery Quiz:** A personality and interest assessment (multiple-choice, scenario-based questions) to recommend the most suitable PM specialization (e.g., Data PM, Technical PM, Growth PM).
-*   **Role-Specific Deep Dive Assessment:** Once a path is chosen, a more advanced, role-specific AI quiz tests the user's depth of knowledge in that domain.
-*   **Personalized Learning Roadmap (Flowchart) Generator:** The core feature. AI generates a custom learning path in a visual flowchart format, complete with topics, resources, project ideas, and milestones.
-*   **Interactive Markdown Reports:** Detailed explanations for the generated roadmap, including key concepts, book recommendations, articles, videos, and case studies, all presented in a clean, downloadable Markdown format.
-*   **User Profile & Progress Tracking:** Users can save their assessments, track progress on their learning roadmaps, and retake assessments as they grow.
+- **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
+- **Language:** TypeScript
+- **Authentication:** [Clerk](https://clerk.com/)
+- **Database:** [Supabase](https://supabase.com/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **UI Components:** [shadcn/ui](https://ui.shadcn.com/)
+- **AI Integration:** [Vercel AI SDK](https://sdk.vercel.ai/)
+- **Theme System:** [next-themes](https://github.com/pacocoursey/next-themes)
 
----
+## Prerequisites
 
-## 2. App Flow (User Journey)
+Before you begin, ensure you have the following:
+- Node.js 18+ installed
+- A [Clerk](https://clerk.com/) account for authentication
+- A [Supabase](https://supabase.com/) account for database
+- Optional: [OpenAI](https://platform.openai.com/) or [Anthropic](https://console.anthropic.com/) API key for AI features
+- Generated project documents from [CodeGuide](https://codeguide.dev/) for best development experience
 
-1.  **Welcome & Onboarding**
-    *   User signs up/in.
-    *   App explains its purpose: "Let's find your perfect PM role and build a plan to get you there."
+## Getting Started
 
-2.  **General PM Knowledge Assessment (AI Quiz)**
-    *   AI chatbot interface asks 10-15 fundamental PM questions.
-    *   *Example: "How would you prioritize a backlog with conflicting stakeholder requests?"*
-    *   User answers in free-form text.
-    *   AI analyzes answers for understanding, terminology, and strategic thinking.
-    *   **Output:** A score (e.g., `PMQ Score: 62/100 - You have a solid foundational knowledge!`) and a brief summary of strengths/weaknesses.
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd codeguide-starter-kit
+   ```
 
-3.  **Career Path Discovery**
-    *   User has two options:
-        1.  **Self-Select:** Browse a list of PM specializations with descriptions and choose one.
-        2.  **AI-Recommend:** Take a 5-minute personality quiz.
-            *   *Example Q: "Do you enjoy analyzing A/B test results more than writing API specs?"*
-    *   **Output:** A primary recommended PM role + 1-2 alternatives.
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   ```
 
-4.  **Role-Specific Deep Dive Assessment**
-    *   AI asks 10-15 advanced questions specific to the chosen role.
-    *   *For a **Technical PM**: "How would you handle a trade-off between using a microservices vs. a monolith architecture for a new feature?"*
-    *   Users answer in free-form text.
-    *   **Output:** A detailed breakdown of proficiency in key sub-skills for that role (e.g., for Data PM: SQL Proficiency, Experimentation Design). This pinpoints exact gaps.
+3. **Environment Variables Setup**
+   - Copy the `.env.example` file to `.env.local`:
+     ```bash
+     cp .env.example .env.local
+     ```
+   - Fill in the environment variables in `.env.local` (see Configuration section below)
 
-5.  **Generate Personalized Learning Roadmap**
-    *   User clicks "Generate My Plan."
-    *   AI synthesizes all data: General score, chosen role, and deep-dive results.
-    *   **Output:**
-        *   **A Visual Flowchart:** Showing a learning sequence (e.g., "Step 1: Master SQL Basics -> Step 2: Learn Stats for A/B Testing...").
-        *   **A Detailed Markdown Report:** Breaks down each step with:
-            *   **Learning Objectives:** What you will achieve.
-            *   **Resources:** Links to best-in-class articles, books, and courses.
-            *   **Practice Ideas/Projects:** "Create a fake product and write a PRD."
-            *   **Source Attribution:** Cites knowledge sources (e.g., "Based on the hiring rubric for a Facebook PMM").
+4. **Start the development server**
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   # or
+   pnpm dev
+   ```
 
-6.  **Save, Track, and Iterate**
-    *   The roadmap and report are saved to the user's profile.
-    *   They can mark steps as complete and retake assessments later.
+5. **Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.**
 
----
+The homepage includes a setup dashboard with direct links to configure each service.
 
-## 3. Database Schema
+## Configuration
 
-| Table: `users`              | Table: `assessments`                 | Table: `career_paths`         |
-| --------------------------- | ------------------------------------ | ----------------------------- |
-| `user_id` (PK)              | `assessment_id` (PK)                 | `path_id` (PK)                |
-| `email`                     | `user_id` (FK to `users`)            | `title` (e.g., 'Technical PM') |
-| `name`                      | `type` ('general', 'deep_dive_{role}') | `description`                 |
-| `created_at`                | `score` (JSON)                       | `key_skills` (JSON list)      |
-|                             | `responses` (JSON)                   |                               |
-|                             | `created_at`                         |                               |
+### Clerk Setup
+1. Go to [Clerk Dashboard](https://dashboard.clerk.com/)
+2. Create a new application
+3. Go to API Keys
+4. Copy the `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`
 
-| Table: `learning_resources`     | Table: `user_roadmaps`            |
-| ------------------------------- | --------------------------------- |
-| `resource_id` (PK)              | `roadmap_id` (PK)                 |
-| `title` (e.g., 'Cracking the PM Interview') | `user_id` (FK to `users`)         |
-| `url`                           | `assessment_id` (FK)              |
-| `type` ('book', 'article')      | `career_path_id` (FK)             |
-| `topics` (JSON list of tags)    | `flowchart_data` (JSON)           |
-| `associated_path_id` (FK, can be NULL) | `markdown_report` (Text)          |
-|                                 | `created_at`                      |
+### Supabase Setup
+1. Go to [Supabase Dashboard](https://supabase.com/dashboard)
+2. Create a new project
+3. Go to Authentication → Integrations → Add Clerk (for third-party auth)
+4. Go to Project Settings > API
+5. Copy the `Project URL` as `NEXT_PUBLIC_SUPABASE_URL`
+6. Copy the `anon` public key as `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
----
+### AI Integration Setup (Optional)
+1. Go to [OpenAI Platform](https://platform.openai.com/) or [Anthropic Console](https://console.anthropic.com/)
+2. Create an API key
+3. Add to your environment variables
 
-## 4. Tech Stack & Implementation
+## Environment Variables
 
-*   **Frontend (Web App):** Next.js (React)
-*   **Backend:** Python with FastAPI or Node.js with Express
-*   **AI/LLM Integration:** OpenAI API (GPT-4)
-*   **Database:** PostgreSQL
-*   **Flowchart Visualization:** React Flow library
-*   **Hosting:**
-    *   Frontend: Vercel/Netlify
-    *   Backend & DB: Railway/Render
+Create a `.env.local` file in the root directory with the following variables:
+
+```env
+# Clerk Authentication
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_publishable_key
+CLERK_SECRET_KEY=your_secret_key
+
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+# AI Integration (Optional)
+OPENAI_API_KEY=your_openai_api_key
+ANTHROPIC_API_KEY=your_anthropic_api_key
+```
+
+## Features
+
+- 🔐 Authentication with Clerk (middleware protection)
+- 🗄️ Supabase Database with third-party auth integration
+- 🤖 AI Chat Interface with OpenAI/Anthropic support
+- 🎨 40+ shadcn/ui components (New York style)
+- 🌙 Dark mode with system preference detection
+- 🎯 Built-in setup dashboard with service status
+- 🚀 App Router with Server Components
+- 🔒 Row Level Security examples with Clerk user IDs
+- 📱 Responsive design with TailwindCSS v4
+- 🎨 Custom fonts (Geist Sans, Geist Mono, Parkinsans)
+
+## Project Structure
+
+```
+codeguide-starter-kit/
+├── src/
+│   ├── app/                    # Next.js app router pages
+│   │   ├── api/chat/          # AI chat API endpoint
+│   │   ├── globals.css        # Global styles with dark mode
+│   │   ├── layout.tsx         # Root layout with providers
+│   │   └── page.tsx           # Hero + setup dashboard
+│   ├── components/            # React components
+│   │   ├── ui/                # shadcn/ui components (40+)
+│   │   ├── chat.tsx           # AI chat interface
+│   │   ├── theme-provider.tsx # Theme context
+│   │   └── theme-toggle.tsx   # Dark mode toggle
+│   ├── lib/                   # Utility functions
+│   │   ├── supabase.ts        # Supabase client with Clerk auth
+│   │   ├── user.ts            # User utilities
+│   │   ├── utils.ts           # General utilities
+│   │   └── env-check.ts       # Environment validation
+│   └── middleware.ts          # Clerk route protection
+├── supabase/
+│   └── migrations/            # Database migrations with RLS examples
+├── CLAUDE.md                  # AI coding agent documentation
+├── SUPABASE_CLERK_SETUP.md   # Integration setup guide
+└── components.json            # shadcn/ui configuration
+```
+
+## Database Integration
+
+This starter includes modern Clerk + Supabase integration:
+
+- **Third-party auth** (not deprecated JWT templates)
+- **Row Level Security** policies using `auth.jwt() ->> 'sub'` for Clerk user IDs
+- **Example migrations** with various RLS patterns (user-owned, public/private, collaboration)
+- **Server-side client** with automatic Clerk token handling
+
+## AI Coding Agent Integration
+
+This starter is optimized for AI coding agents:
+
+- **`CLAUDE.md`** - Comprehensive project context and patterns
+- **Setup guides** with detailed integration steps
+- **Example migrations** with RLS policy templates
+- **Clear file structure** and naming conventions
+- **TypeScript integration** with proper type definitions
+
+## Documentation Setup
+
+To implement the generated documentation from CodeGuide:
+
+1. Create a `documentation` folder in the root directory:
+   ```bash
+   mkdir documentation
+   ```
+
+2. Place all generated markdown files from CodeGuide in this directory:
+   ```bash
+   # Example structure
+   documentation/
+   ├── project_requirements_document.md             
+   ├── app_flow_document.md
+   ├── frontend_guideline_document.md
+   └── backend_structure_document.md
+   ```
+
+3. These documentation files will be automatically tracked by git and can be used as a reference for your project's features and implementation details.
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
